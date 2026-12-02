@@ -14,7 +14,7 @@ CHECKPOINT_DIR="saved_models/seed1/full/multimodal/best_model"
 ANALYSIS_ROOT="layer_analysis"
 IEMOCAP_ROOT="/home/datasets/mizuno/IEMOCAP_full_release/IEMOCAP_full_release"
 SEED=1
-FOLDS=(2 3 4 5) # Fold 1は完了済みの結果を再利用する
+FOLDS=(1 2 3 4 5) # Fold 1は完了済みの結果を再利用する
 ANALYSIS_SPLITS=("train" "dev")
 EVAL_SPLIT="dev"                    # probe / ablation / ambiguity の評価対象: dev / test
 DEVICE="auto"                         # auto / cpu / cuda
@@ -29,13 +29,13 @@ BERT_MODEL="bert-base-uncased"
 WAV2VEC_MODEL="facebook/wav2vec2-base-960h"
 
 # Stepごとの実行選択。後続Stepは、前段階の出力が存在すること。
-RUN_FEATURE_EXTRACTION=true            # Step 0: checkpointからtrain/dev特徴を抽出（Testは明示指定時のみ）
-RUN_CKA=true                           # Step 1: dev上のH0-H4 Linear CKA
-RUN_LAYER_PROBES=true                  # Step 2: Trainで学習、Devで評価
-RUN_LAYER_ABLATION=true                # Step 3: Train平均で置換、Devで評価
-RUN_AMBIGUITY_ANALYSIS=true            # Step 4: Train由来entropy境界をDevに適用
-RUN_PREDICTION_DIAGNOSTICS=true        # Step 5: Ablation前後の分布・クラス確率変化
-RUN_FOLD_SUMMARY=false                 # fold別結果をseed単位で集計
+RUN_FEATURE_EXTRACTION=false            # Step 0: checkpointからtrain/dev特徴を抽出（Testは明示指定時のみ）
+RUN_CKA=false                           # Step 1: dev上のH0-H4 Linear CKA
+RUN_LAYER_PROBES=false                  # Step 2: Trainで学習、Devで評価
+RUN_LAYER_ABLATION=false                # Step 3: Train平均で置換、Devで評価
+RUN_AMBIGUITY_ANALYSIS=false            # Step 4: Train由来entropy境界をDevに適用
+RUN_PREDICTION_DIAGNOSTICS=false        # Step 5: Ablation前後の分布・クラス確率変化
+RUN_FOLD_SUMMARY=true                 # fold別結果をseed単位で集計
 
 # Fold 1の保存済み予測だけで詳細分析する場合は、次のように変更する。
 # FOLDS=(1)
